@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autesis — AI for Scientific Discovery</title>
+<meta name="description" content="Autesis builds AI systems that help scientists discover.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://autesis.ai/">
+<meta name="theme-color" content="#f6f5f1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://autesis.ai/">
+<meta property="og:title" content="Autesis — AI for Scientific Discovery">
+<meta property="og:description" content="Autesis builds AI systems that help scientists discover.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --ink: #141413;
+    --muted: #6b6a65;
+    --line: #dcdad3;
+    --accent: #c4553a;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  /* Nav */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  header.scrolled { border-bottom-color: var(--line); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; letter-spacing: -0.01em; font-size: 17px; }
+  .logo svg { width: 22px; height: 22px; }
+
+  /* Hero */
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1; display: flex; }
+  .hero { position: relative; flex: 1; display: flex; align-items: center; padding: 96px 0; overflow: hidden; }
+  .hero .wrap { width: 100%; }
+  #field { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; pointer-events: none; }
+  .hero .wrap { position: relative; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); display: flex; align-items: center; gap: 10px; margin-bottom: 36px;
+  }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  h1 {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(44px, 7vw, 92px); line-height: 1.02; letter-spacing: -0.025em;
+    max-width: 14ch;
+  }
+  h1 em { font-style: italic; }
+  .lede { margin-top: 36px; max-width: 560px; font-size: 19px; color: var(--muted); line-height: 1.55; }
+  .cta { margin-top: 48px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 999px; font-size: 15px; text-decoration: none;
+    border: 1px solid var(--ink); transition: background .15s, color .15s;
+  }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn.primary:hover { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--bg); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 40px; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 820px) {
+    .wrap { padding: 0 22px; }
+      .hero { padding: 72px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo" aria-label="Autesis home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path d="M7 17 12 6l5 11M9.2 12.5h5.6"/>
+        </svg>
+        Autesis
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="eyebrow reveal">AI for scientific discovery</div>
+      <h1 class="reveal">AI that helps science <em>discover.</em></h1>
+      <div class="cta reveal">
+        <a class="btn primary" href="mailto:hi@autesis.ai">hi@autesis.ai</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Autesis</span>
+    <a href="mailto:hi@autesis.ai">hi@autesis.ai</a>
+  </div>
+</footer>
+
+<script>
+  // Header border on scroll
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (el.closest('.hero') ? i * 90 : 0) + 'ms';
+    io.observe(el);
+  });
+
+  // Quiet node field in the hero
+  (() => {
+    const c = document.getElementById('field');
+    const ctx = c.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, pts, dpr;
+    function init() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(w * h / 14000);
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18
+      }));
+    }
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      const R = 120;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (!still) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+        }
+        // fade toward the left where the text sits
+        const fade = Math.min(1, Math.max(0.08, (p.x / w - 0.25) * 1.6));
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy);
+          if (d < R) {
+            ctx.strokeStyle = `rgba(20,20,19,${(1 - d / R) * 0.22 * fade})`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = i % 17 === 0 ? `rgba(196,85,58,${0.9 * fade})` : `rgba(20,20,19,${0.45 * fade})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, i % 17 === 0 ? 2.2 : 1.3, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!still) requestAnimationFrame(frame);
+    }
+    init(); frame();
+    addEventListener('resize', () => { init(); if (still) frame(); });
+  })();
+</script>
+</body>
+</html>
