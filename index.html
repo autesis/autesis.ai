@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Autesis — AI for Scientific Discovery</title>
-<meta name="description" content="Autesis builds AI systems that help scientists discover.">
+<title>Autesis</title>
+<meta name="description" content="Autesis is an independent AI research lab building models and infrastructure to accelerate science.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://autesis.ai/">
 <meta name="theme-color" content="#f6f5f1">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://autesis.ai/">
-<meta property="og:title" content="Autesis — AI for Scientific Discovery">
-<meta property="og:description" content="Autesis builds AI systems that help scientists discover.">
+<meta property="og:title" content="Autesis">
+<meta property="og:description" content="Autesis is an independent AI research lab building models and infrastructure to accelerate science.">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,20 +67,11 @@
   .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
   h1 {
     font-family: var(--serif); font-weight: 300;
-    font-size: clamp(44px, 7vw, 92px); line-height: 1.02; letter-spacing: -0.025em;
-    max-width: 14ch;
+    font-size: clamp(28px, 3.4vw, 44px); line-height: 1.2; letter-spacing: -0.01em;
+    max-width: 22ch; color: var(--muted);
   }
   h1 em { font-style: italic; }
   .lede { margin-top: 36px; max-width: 560px; font-size: 19px; color: var(--muted); line-height: 1.55; }
-  .cta { margin-top: 48px; display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 13px 22px; border-radius: 999px; font-size: 15px; text-decoration: none;
-    border: 1px solid var(--ink); transition: background .15s, color .15s;
-  }
-  .btn.primary { background: var(--ink); color: var(--bg); }
-  .btn.primary:hover { background: transparent; color: var(--ink); }
-  .btn.ghost:hover { background: var(--ink); color: var(--bg); }
 
   footer { border-top: 1px solid var(--line); padding: 32px 0 40px; font-size: 13px; color: var(--muted); }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -119,11 +110,8 @@
   <section class="hero">
     <canvas id="field" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div class="eyebrow reveal">AI for scientific discovery</div>
-      <h1 class="reveal">AI that helps science <em>discover.</em></h1>
-      <div class="cta reveal">
-        <a class="btn primary" href="mailto:hi@autesis.ai">hi@autesis.ai</a>
-      </div>
+      <div class="eyebrow reveal">AI research lab · in stealth</div>
+      <h1 class="reveal">Making science go <em>faster.</em></h1>
     </div>
   </section>
 
@@ -132,7 +120,6 @@
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Autesis</span>
-    <a href="mailto:hi@autesis.ai">hi@autesis.ai</a>
   </div>
 </footer>
 
